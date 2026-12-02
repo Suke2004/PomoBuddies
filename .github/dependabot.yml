@@ -1,0 +1,60 @@
+# Dependabot, scoped deliberately narrow.
+#
+# An Expo project does not get to upgrade its own dependencies. The SDK pins
+# `expo-*`, `react-native`, `react` and `react-dom` to versions that are tested
+# together, and `expo-doctor` fails when they drift — so a Dependabot PR bumping
+# `expo-sqlite` past the SDK's range is a red build, not a maintenance win. Those
+# major ecosystems (Expo, Next.js, React Native) are intentionally excluded.
+#
+# What *is* in scope:
+# - GitHub Actions (grouped, monthly, majors ignored)
+# - npm dev dependencies not pinned by a framework
+# - Python dependencies (uv/pip) where a lockfile exists
+#
+# Schedule: monthly, first Monday, so a reviewer sees at most one batch per repo
+# per month. Major bumps are ignored — a major is a design decision, not a patch.
+# Grouping keeps the PR count low: one PR per ecosystem per cycle.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      day: monday
+      time: 06:00
+      timezone: Asia/Kolkata
+    labels: [ci]
+    groups:
+      actions:
+        patterns: ['*']
+    ignore:
+      - dependency-type: direct
+        update-type: version-update:semver-major
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+      day: monday
+      time: 06:00
+      timezone: Asia/Kolkata
+    labels: [ci]
+    groups:
+      dev:
+        patterns: ['*']
+    ignore:
+      - dependency-type: direct
+        update-type: version-update:semver-major
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+      day: monday
+      time: 06:00
+      timezone: Asia/Kolkata
+    labels: [ci]
+    groups:
+      python:
+        patterns: ['*']
+    ignore:
+      - dependency-type: direct
+        update-type: version-update:semver-major
